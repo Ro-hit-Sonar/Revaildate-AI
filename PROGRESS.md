@@ -134,3 +134,10 @@
 - `OnboardingPausedDialog` wired to `ONBOARDING_OPEN`.
 - Repoint `GET_STARTED_HREF` / `SIGN_IN_HREF` in `lib/links.ts`.
 - Make the old-route redirects permanent.
+
+## Site-upgrade notice (2026-12-12) ✅
+- **What it is.** `components/site/UpgradeNotice.tsx` is a floating card pinned to the bottom of every page, rendered from the root layout. It has no close button, and the site stays usable behind it. It reads "We are upgrading. The full site will be live in NN hours."
+- **Countdown.** It counts the hours down to `NEXT_PUBLIC_SITE_LIVE_AT` (an ISO datetime), rounding up and updating every minute. Under one hour it says "in under an hour". Once the time has passed it says "any moment now". If the variable is unset it says "in 48 hours".
+- **Turning it off.** Set `NEXT_PUBLIC_UPGRADE_NOTICE=false` and redeploy. The flag lives in `lib/flags.ts` and is documented in `.env.example`.
+- **Footer clearance.** A 168px in-flow spacer after the page lets the footer's legal row scroll clear of the card.
+- **To do.** Set `NEXT_PUBLIC_SITE_LIVE_AT` in Vercel to the real go-live time.

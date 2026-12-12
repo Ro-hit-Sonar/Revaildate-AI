@@ -22,3 +22,17 @@ export function getOnboardingReopenDate(now: Date = new Date()): string | null {
     timeZone: "UTC",
   }).format(date)
 }
+
+/**
+ * Sticky "we are upgrading" notice on every page. On unless
+ * NEXT_PUBLIC_UPGRADE_NOTICE is "false"; turn it off once the full site is live.
+ */
+export const UPGRADE_NOTICE = process.env.NEXT_PUBLIC_UPGRADE_NOTICE !== "false"
+
+/** Go-live time for the upgrade countdown, from NEXT_PUBLIC_SITE_LIVE_AT (ISO datetime). */
+export function getSiteLiveAt(): Date | null {
+  const raw = process.env.NEXT_PUBLIC_SITE_LIVE_AT
+  if (!raw) return null
+  const date = new Date(raw)
+  return Number.isNaN(date.getTime()) ? null : date
+}

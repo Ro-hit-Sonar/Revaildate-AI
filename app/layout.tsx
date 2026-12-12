@@ -3,6 +3,8 @@ import type { ReactNode } from "react"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
 import { GeistPixelSquare } from "geist/font/pixel/square"
+import { UpgradeNotice } from "@/components/site/UpgradeNotice"
+import { getSiteLiveAt, UPGRADE_NOTICE } from "@/lib/flags"
 import { cn } from "@/lib/utils"
 import "./globals.css"
 
@@ -26,6 +28,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           skipToContent<span className="text-text-faint">()</span>
         </a>
         {children}
+        {UPGRADE_NOTICE && <UpgradeNotice liveAt={getSiteLiveAt()?.toISOString() ?? null} />}
       </body>
     </html>
   )
