@@ -6,7 +6,7 @@ import { Logo } from "./Logo"
 /** 09 Footer / Mobile footer: brand block, link columns, legal row, pixel wordmark painting. */
 export function SiteFooter() {
   return (
-    <footer className="overflow-hidden border-t border-graphite bg-black px-5 nav:border-t-0 nav:px-space-6">
+    <footer className="mt-space-12 overflow-hidden border-t border-graphite bg-black px-5 nav:mt-0 nav:border-t-0 nav:px-space-6">
       <div className="mx-auto max-w-container pt-10 nav:px-space-12 nav:pt-[88px]">
         <div className="grid grid-cols-1 gap-9 nav:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] nav:gap-space-12">
           <div className="flex flex-col gap-[14px] nav:gap-5">

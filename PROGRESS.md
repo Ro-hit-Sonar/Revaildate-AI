@@ -99,3 +99,38 @@
 - 390px: checked in an iframe, because the browser window couldn't be resized. No horizontal scroll.
 
 **Next: session 3.** CLI, Token budget, AI review, Works with, Final CTA (`#start`), the footer, and the mobile layouts for each.
+
+## Session 3: Landing page bottom half and mobile (2026-12-12) ✅
+
+**Built**
+- **`Cli`.** `THE_CLI` intro and a sky well with a working `CommandPanel` (desktop only, as in the artboard) and a pre-commit `AppWindow`, followed by the six-command grid (a list on mobile).
+- **`TokenBudget`.** Metrics band (06 / 04 / 03, true by design, so no sample label) with hatch rails, and four steps as an `ol` (2×2 on mobile). The mobile metric labels use the short artboard names.
+- **`AiReview`.** Focus chips (the selection has sr-only text), `reviewCode()`, and a sample review window with HIGH, MED and LOW findings shown as `Badge`s, plus a `FixPrompt` with a working `copyPrompt()`.
+- **`WorksWith`.** A real `<table>` with `scope` and a caption. The icons use `role="img"` with a label. On desktop the matrix scrolls horizontally if needed; on mobile it collapses to three columns (Claude Code / the other four tools).
+- **`FinalCta` (`#start`).** ASCII well with corner markers and a floating card on desktop, a plain stack on mobile.
+- **`SiteFooter`.** Landed in the session 2 commit:
+  - brand block, GitHub icon, and `// COLUMN` link lists with `└─` prefixes
+  - legal row
+  - full-bleed pixel wordmark on desktop
+  - 2-column links and a 48px top gap on mobile
+- **Mobile.** Every section follows `MobileLanding.dc.html`.
+
+**Verified**
+- `pnpm lint` and `pnpm build` pass, and the hex check prints nothing.
+- **1440px:** CLI, Tokens, Review, Compat, CTA and Footer were compared with their artboards. The CTA headline wraps to three lines, the same as the artboard.
+- **390px (iframe):**
+  - no horizontal scroll
+  - the menu opens, Escape closes it, and focus returns to the toggle
+- **Anchors:** every in-page anchor (`#features #kit #checks #cli #review #start #main`) resolves to an id.
+
+**Known issues / notes**
+- `/terms` and `/privacy` (footer legal row) return 404 until session 4.
+- `getStarted()`, `startKit()`, `reviewCode()` and `signIn()` all point at `/#start` through `lib/links.ts`. Session 4 repoints them.
+- Image licenses are still unchecked (carried over).
+- A full keyboard tab-through was only spot-checked (focus ring is global); do a full pass in session 5's launch checklist.
+
+**Next: session 4.**
+- Pages: `/signup`, `/signin`, `/terms`, `/privacy`, 404.
+- `OnboardingPausedDialog` wired to `ONBOARDING_OPEN`.
+- Repoint `GET_STARTED_HREF` / `SIGN_IN_HREF` in `lib/links.ts`.
+- Make the old-route redirects permanent.
