@@ -1,37 +1,135 @@
+/*
+ * RevalAI design tokens.
+ * Source of truth: RevalidateAI Landing Page-project/ds/revalidateai/tokens.json
+ * This is the ONLY file in the app allowed to contain hex / rgb colour values.
+ * Rules for using them live in DESIGN.md.
+ */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 6%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 6%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
-    --accent: 0 0% 15%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 0 0% 83%;
-    --radius: 0.5rem;
+    /* ── Colour: design-system tokens ─────────────────────────── */
+    --black: #000000;
+    --obsidian: #0a0a0a;
+    --charcoal: #101010;
+    --grid-line: #1a1a1a;
+    --graphite: #282828;
+    --graphite-light: #3a3a3a;
+    --white: #ffffff;
+    --text-muted: #a1a1a1;
+    --text-dim: #8c8c8c;
+    --text-faint: #7a7a7a;
+    --syntax-comment: #4d4d4d;
+    --accent-slate: #8fa6c8;
+    --accent-slate-deep: #3e5272;
+    --signal-pass: #5dbb7a;
+    --signal-fail: #e5664f;
+
+    /* ── Colour: artboard-only values ─────────────────────────────
+     * Used by the canvas artboards but missing from tokens.json.
+     * Not new colours, just named so no hex leaks into components. */
+    --text-soft: #d4d4d4; /* chips, soft code text, primary-button hover */
+    --ink: #1c1c1c; /* hero copy on the light pixel sky */
+    --ink-muted: #5c6b72; /* hero punctuation / [+] on the light sky */
+    --sky-pill: rgba(255, 255, 255, 0.45); /* hero nav pill fill */
+    --sky-pill-border: rgba(10, 10, 10, 0.12); /* hero nav pill border */
+    --hatch-faint: #141414; /* faint hatch variant */
+
+    /* ── Spacing ──────────────────────────────────────────────── */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    --space-16: 64px;
+    --space-24: 96px;
+    --space-32: 128px;
+
+    /* ── Radius ───────────────────────────────────────────────── */
+    --radius-none: 0;
+    --radius-xs: 2px;
+    --radius-sm: 4px;
+    --radius-md: 8px;
+
+    /* ── Border widths ────────────────────────────────────────── */
+    --hairline: 1px;
+    --corner-marker: 5px;
+
+    /* ── Layout ───────────────────────────────────────────────── */
+    --container-max: 1200px;
+    --hatch-band: 48px;
+
+    /* ── Fonts (variables come from the geist package via next/font) */
+    --font-sans: var(--font-geist-sans), "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: var(--font-geist-mono), "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+    --font-pixel: var(--font-geist-pixel-square), "Geist Pixel", var(--font-geist-mono), ui-monospace, monospace;
+
+    color-scheme: dark;
+  }
+
+  html {
+    background: var(--obsidian);
+  }
+
+  body {
+    margin: 0;
+    background: var(--obsidian);
+    color: var(--white);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  ::selection {
+    background: var(--accent-slate-deep);
+    color: var(--white);
+  }
+
+  /* Focus ring from State 06 · Component states */
+  :focus-visible {
+    outline: var(--hairline) solid var(--accent-slate);
+    outline-offset: 2px;
   }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer utilities {
+  /* Diagonal hatch used by the 48px bands above/below featured sections */
+  .hatch {
+    background-image: repeating-linear-gradient(135deg, var(--grid-line) 0 1px, transparent 1px 10px);
   }
-  body {
-    @apply bg-background text-foreground;
+  .hatch-solid {
+    background-image: repeating-linear-gradient(135deg, var(--grid-line) 0 1px, var(--black) 1px 10px);
+  }
+  .hatch-faint {
+    background-image: repeating-linear-gradient(135deg, var(--hatch-faint) 0 1px, transparent 1px 12px);
+  }
+  .pixelated {
+    image-rendering: pixelated;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

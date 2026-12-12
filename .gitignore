@@ -25,3 +25,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+!.env.example
+
+# macOS
+.DS_Store
+
+# local design sources (kept on disk, not versioned)
+/RevalidateAI Landing Page-project/
+/RevalAI build plan.pdf

@@ -58,7 +58,7 @@ Please provide a comprehensive review covering the requested areas. Structure yo
       model: groq("llama-3.3-70b-versatile"),
       system: systemPrompt,
       prompt: userPrompt,
-      maxTokens: 2000,
+      maxOutputTokens: 2000,
       temperature: 0.7,
     });
 

@@ -1,24 +1,32 @@
-import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
+import type { ReactNode } from "react"
+import { GeistSans } from "geist/font/sans"
+import { GeistMono } from "geist/font/mono"
+import { GeistPixelSquare } from "geist/font/pixel/square"
+import { cn } from "@/lib/utils"
 import "./globals.css"
 
-const inter = Inter({ subsets: ["latin"] })
-
 export const metadata: Metadata = {
-  title: "Revalidate AI - AI Code Review Tool",
-  description: "Get expert feedback on your AI-generated code from a simulated senior developer",
-    
+  title: {
+    default: "RevalAI · Deterministic guardrails for AI-generated code",
+    template: "%s · RevalAI",
+  },
+  description:
+    "Design-token contracts, subagent configs and a static-analysis pre-commit gate for Claude Code, Cursor, Codex and more. Runs locally, on your own tokens.",
 }
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className={inter.className}>{children}</body>
+    <html lang="en" className={cn(GeistSans.variable, GeistMono.variable, GeistPixelSquare.variable)}>
+      <body className="min-h-screen bg-obsidian font-sans text-white">
+        <a
+          href="#main"
+          className="sr-only rounded-sm bg-white px-space-3 py-space-2 font-mono text-mono-button text-black focus:not-sr-only focus:fixed focus:left-space-4 focus:top-space-4 focus:z-50"
+        >
+          skipToContent<span className="text-text-faint">()</span>
+        </a>
+        {children}
+      </body>
     </html>
   )
 }
