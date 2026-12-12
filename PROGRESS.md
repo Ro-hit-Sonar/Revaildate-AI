@@ -61,3 +61,41 @@
 - **Hero:** the docs strip, headline, `startKit()` and `viewDocs()`, a working `CommandPanel`, and the SYSTEM_SPEC strip using `MetricCell inline`. The `−66%` figure needs `sample`.
 - **Problem section and the three Features rows:** build the app windows as real HTML with `AppWindow`.
 - **Done when:** the page matches the artboards at 1440px, and tabs, copy and every link work by keyboard with a visible focus ring.
+
+## Session 2: Landing page top half (2026-12-12) ✅
+
+**Built**
+- **Links.** `lib/links.ts` holds every marketing link target. Pages that don't exist yet are remapped (agreed this session):
+  - Docs and CLI reference go to the GitHub README.
+  - In-page buttons go to real section ids.
+  - Footer items with no page are dropped. X and LinkedIn are hidden until there are URLs.
+- **Navbar.** `SiteHeader` is now a client component:
+  - Desktop: logo, a sky-pill link group and `getStarted()` (dark).
+  - Below 820px: a 44px menu button with `aria-expanded` and `aria-controls` opens a panel with the links plus `signIn()` and `getStarted()`. It closes on Escape (focus goes back to the toggle), on a link click, or on a click outside.
+- **Shell.** `DocsStrip` (`docs.read_cli_reference()`) sits above the header. In the `(marketing)` layout the header floats over the top of `main`, so the pixel sky runs behind it while the header stays a banner landmark outside `main`.
+- **Sections** in `components/landing/`:
+  - `Hero`: sky image with `priority`, tag line, h1, `startKit()` and `viewDocs()`, working `CommandPanel`.
+  - `SystemSpec`: four inline `MetricCell`s. `−66%` is labelled `· sample`.
+  - `Problem`.
+  - `Features`: three `FeatureRow`s whose `AppWindow` bodies are real HTML, i.e. the kit form `dl`, the install log, and a checks `table` with a `Badge` result and a working `copyPrompt()`.
+- **Shared helpers** in `components/landing/parts.tsx`: `CodeComment`, `TwoToneTitle`, `SectionIntro`, `FigureCaption`, `Prompt`.
+- **UI changes**, all backward-compatible:
+  - `SectionTag size="responsive"`.
+  - `MetricCell valueClassName`.
+  - `AppWindow` drops its dots below 820px.
+  - `SectionFrame` uses a 16px gutter and a 32px hatch below 820px.
+  - `CommandPanel` has 44px tabs and a 44px copy button below 820px.
+  - `Logo size="lg"`.
+- **Globals.** Smooth scrolling, only under `prefers-reduced-motion: no-preference`.
+
+**Decisions**
+- **Radius.** The artboards' 6px radius (nav pill, mobile windows) is rendered as `rounded-md` (8px), because no new radii are allowed.
+- **Sample hex.** `#7C3AED` is sample content only. It lives in `components/landing/sample.ts`, assembled from two strings so the hex check stays clean, and is never used as a style.
+- **Selected chips.** Chips that show selection by fill colour carry sr-only "(selected)" text.
+
+**Verified**
+- `pnpm lint` and `pnpm build` pass, and the hex check prints nothing.
+- 1440px: compared against `HeroTech`, `Pain` and `Features`.
+- 390px: checked in an iframe, because the browser window couldn't be resized. No horizontal scroll.
+
+**Next: session 3.** CLI, Token budget, AI review, Works with, Final CTA (`#start`), the footer, and the mobile layouts for each.

@@ -80,8 +80,8 @@ export function CommandPanel({
 
   return (
     <div className={cn("rounded-md border border-graphite bg-black text-left font-mono", className)}>
-      <div className="flex items-center justify-between gap-space-3 px-space-3 pt-space-3">
-        <div role="tablist" aria-label={label} className="flex gap-space-1">
+      <div className="flex items-center justify-between gap-space-2 px-space-2 pt-space-2 nav:gap-space-3 nav:px-space-3 nav:pt-space-3">
+        <div role="tablist" aria-label={label} className="flex gap-[2px] nav:gap-space-1">
           {tabs.map((tab, i) => {
             const selected = i === active
             return (
@@ -99,7 +99,7 @@ export function CommandPanel({
                 onClick={() => select(i)}
                 onKeyDown={onTabKeyDown}
                 className={cn(
-                  "h-8 rounded-sm px-space-3 text-mono-nav transition-colors",
+                  "h-11 rounded-sm px-space-3 text-mono-nav transition-colors nav:h-8",
                   selected ? "bg-graphite text-white" : "text-text-faint hover:text-white",
                 )}
               >
@@ -111,7 +111,7 @@ export function CommandPanel({
         <button
           type="button"
           onClick={copy}
-          className="h-8 rounded-sm px-[10px] text-[12px] text-white transition-colors hover:bg-graphite"
+          className="h-11 shrink-0 rounded-sm px-space-2 text-[12px] text-white transition-colors hover:bg-graphite nav:h-8 nav:px-[10px]"
         >
           <FnLabel>{copied === "copied" ? "copied" : copied === "failed" ? "copyFailed" : "copyCommand"}</FnLabel>
         </button>
@@ -121,7 +121,7 @@ export function CommandPanel({
         id={`${baseId}-panel`}
         role="tabpanel"
         aria-labelledby={`${baseId}-tab-${active}`}
-        className="m-space-3 overflow-x-auto whitespace-nowrap rounded-sm border border-graphite bg-charcoal px-space-4 py-[14px] text-mono-code text-white"
+        className="m-space-2 overflow-x-auto whitespace-nowrap rounded-sm border border-graphite bg-charcoal px-[14px] py-space-3 text-[13px] leading-[1.6] text-white nav:m-space-3 nav:px-space-4 nav:py-[14px] nav:text-mono-code"
       >
         <span aria-hidden="true" className="text-text-faint">
           ${" "}
@@ -130,7 +130,7 @@ export function CommandPanel({
         {suffix && <span className="text-accent-slate"> {suffix}</span>}
       </div>
 
-      <div className="flex justify-between gap-space-3 px-space-4 pb-[14px] text-[12px] text-text-faint">
+      <div className="flex justify-between gap-space-3 px-[14px] pb-space-3 text-[11px] text-text-faint nav:px-space-4 nav:pb-[14px] nav:text-[12px]">
         <span>{captions[0]}</span>
         <span>{captions[1]}</span>
       </div>

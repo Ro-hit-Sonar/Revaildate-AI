@@ -9,15 +9,16 @@ type MetricCellProps = {
   /** Ground rule 5: numbers not true by design must be labelled as a sample. */
   sample?: boolean
   className?: string
+  valueClassName?: string
 }
 
-export function MetricCell({ value, label, variant = "block", sample = false, className }: MetricCellProps) {
+export function MetricCell({ value, label, variant = "block", sample = false, className, valueClassName }: MetricCellProps) {
   const sampleTag = sample ? <span className="text-text-faint"> · sample</span> : null
 
   if (variant === "inline") {
     return (
       <span className={cn("flex items-baseline gap-[10px] px-5 py-[6px] font-mono text-[12px] text-text-muted", className)}>
-        <span className="font-pixel text-[20px] leading-none text-white">{value}</span>
+        <span className={cn("font-pixel text-[20px] leading-none text-white", valueClassName)}>{value}</span>
         <span>
           {label}
           {sampleTag}
@@ -28,7 +29,7 @@ export function MetricCell({ value, label, variant = "block", sample = false, cl
 
   return (
     <div className={cn("flex flex-col", className)}>
-      <span className="my-space-4 font-pixel text-pixel-metric text-white">{value}</span>
+      <span className={cn("my-space-4 font-pixel text-pixel-metric text-white", valueClassName)}>{value}</span>
       <span className="font-mono text-mono-caption text-text-faint">
         {label}
         {sampleTag}

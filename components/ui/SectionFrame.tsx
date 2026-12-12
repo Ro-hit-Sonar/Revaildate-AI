@@ -18,17 +18,17 @@ type SectionFrameProps = {
 function HatchBand({ position }: { position: "top" | "bottom" }) {
   return (
     <>
-      <div aria-hidden="true" className={cn("hatch h-hatch-band border-graphite", position === "top" ? "border-b" : "border-t")} />
+      <div aria-hidden="true" className={cn("hatch h-8 border-graphite nav:h-hatch-band", position === "top" ? "border-b" : "border-t")} />
       {/* markers sit on the band's inner edge, centred on the side borders */}
-      <CornerMarker className={cn("-left-[3px]", position === "top" ? "top-[45px]" : "bottom-[45px]")} />
-      <CornerMarker className={cn("-right-[3px]", position === "top" ? "top-[45px]" : "bottom-[45px]")} />
+      <CornerMarker className={cn("-left-[3px]", position === "top" ? "top-[29px] nav:top-[45px]" : "bottom-[29px] nav:bottom-[45px]")} />
+      <CornerMarker className={cn("-right-[3px]", position === "top" ? "top-[29px] nav:top-[45px]" : "bottom-[29px] nav:bottom-[45px]")} />
     </>
   )
 }
 
 /**
  * The framed 1200px content column every landing section sits in:
- * 24px page gutter, hairline side borders, optional hatch bands and corner markers.
+ * 16px page gutter (24px from 820px), hairline side borders, optional hatch bands and corner markers.
  */
 export function SectionFrame({
   id,
@@ -42,7 +42,7 @@ export function SectionFrame({
   ...aria
 }: SectionFrameProps) {
   return (
-    <Tag id={id} className={cn("bg-obsidian px-space-6", className)} {...aria}>
+    <Tag id={id} className={cn("bg-obsidian px-space-4 nav:px-space-6", className)} {...aria}>
       <div
         className={cn(
           "relative mx-auto max-w-container border-x border-graphite",

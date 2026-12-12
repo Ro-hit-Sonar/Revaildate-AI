@@ -148,6 +148,7 @@ export default function ComponentsPage() {
             <SectionTag>CORE_FEATURES</SectionTag>
             <SectionTag>INDUSTRY_PAIN</SectionTag>
             <SectionTag size="sm">UI_STATES</SectionTag>
+            <SectionTag size="responsive">RESPONSIVE</SectionTag>
           </div>
         </Group>
 
